@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: saga-pattern-demo
+  datasource:
+    url: jdbc:h2:mem:sagadb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: true
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: saga-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.type.mapping: "orderEvent:com.saga.event.OrderEvent"
+        spring.json.use.type.info.headers: true
+    listener:
+      ack-mode: manual_immediate
+      type: batch
+
+logging:
+  level:
+    root: INFO
+    com.saga: DEBUG
+    org.springframework.kafka: INFO

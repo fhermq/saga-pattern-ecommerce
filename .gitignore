@@ -1,0 +1,39 @@
+# IDE
+.classpath
+.project
+.factorypath
+.settings/
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Kiro
+.kiro/
+
+# Build
+target/
+build/
+*.class
+*.jar
+*.war
+
+# Maven
+.m2/
+dependency-reduced-pom.xml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Docs
+docs/
