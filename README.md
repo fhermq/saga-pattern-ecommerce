@@ -52,8 +52,8 @@ This project showcases how to build a robust order processing system using the S
 
 1. Clone the repository
 ```bash
-git clone https://github.com/fhermq/saga-pattern-demo.git
-cd saga-pattern-demo
+git clone https://github.com/fhermq/saga-pattern-ecommerce.git
+cd saga-pattern-ecommerce
 ```
 
 2. Start Kafka with Docker
